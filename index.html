@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance Yachting · CV Package Generator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:#F0F2F5;min-height:100vh}
+:root{--nv:#0B1930;--nv2:#152847;--gd:#C9A84C;--gd2:#DEB566;--wh:#fff;--lt:#F4F6F9;--rd:#c0392b;--gr:#27ae60}
+.api-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#F0F2F5}
+.api-card{width:100%;max-width:460px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.api-top{background:var(--nv);padding:28px 30px}
+.fy-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fy-box{width:36px;height:36px;background:var(--gd);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--nv)}
+.fy-name{font-size:16px;font-weight:700;color:#fff;font-family:Georgia,serif}
+.api-top h2{font-size:20px;color:#fff;font-family:Georgia,serif;margin-bottom:4px}
+.api-top p{font-size:12px;color:rgba(255,255,255,.5)}
+.api-body{padding:28px 30px}
+.api-label{font-size:11px;font-weight:700;color:#1a1a2e;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block}
+.api-input{width:100%;padding:12px 14px;border:1.5px solid #e2e6ea;border-radius:9px;font-size:13px;font-family:monospace;color:#1a1a2e;background:#F4F6F9;outline:none}
+.api-input:focus{border-color:var(--gd)}
+.api-hint{font-size:11px;color:#6c757d;margin-top:6px}
+.api-hint a{color:var(--gd);text-decoration:none}
+.api-err{color:var(--rd);font-size:12px;margin-top:8px}
+.api-btn{width:100%;margin-top:18px;padding:13px;background:var(--nv);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.api-btn:hover{background:var(--nv2)}
+.api-btn em{color:var(--gd);font-style:normal}
+.api-stored{font-size:11px;color:var(--gr);margin-top:8px;text-align:center}
+.up{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;gap:1.5rem;background:#F0F2F5}
+.fy-header{text-align:center}
+.fy-logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:5px}
+.fy-logo-box{width:40px;height:40px;background:var(--nv);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gd)}
+.fy-nm{font-size:20px;font-weight:700;color:var(--nv);font-family:Georgia,serif}
+.fy-tag{font-size:10px;color:#6c757d;text-transform:uppercase;letter-spacing:2.5px;margin-top:2px}
+.up-card{width:100%;max-width:560px;background:#fff;border:.5px solid #e2e6ea;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.up-top{background:var(--nv);padding:26px 30px}
+.up-badge{display:inline-block;font-size:9px;color:var(--gd);border:1px solid rgba(201,168,76,.35);padding:2px 9px;border-radius:3px;letter-spacing:2px;font-weight:700;margin-bottom:8px}
+.up-top h1{font-size:21px;color:#fff;font-family:Georgia,serif;margin-bottom:4px}
+.up-top p{font-size:12px;color:rgba(255,255,255,.5)}
+.dz{margin:22px;border:1.5px dashed #cdd1d6;border-radius:12px;padding:34px 22px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.dz:hover,.dz.on{border-color:var(--gd);background:rgba(201,168,76,.04)}
+.dz-ico{width:52px;height:52px;margin:0 auto 12px;background:rgba(201,168,76,.12);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.dz-main{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:3px}
+.dz-sub{font-size:12px;color:#6c757d}
+.up-btn{display:block;margin:0 22px 22px;padding:13px;background:var(--nv);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;width:calc(100% - 44px);transition:background .2s}
+.up-btn:hover{background:var(--nv2)}
+.up-btn em{color:var(--gd);font-style:normal}
+.feats{display:flex;gap:8px;max-width:560px;width:100%}
+.feat{flex:1;background:#fff;border:.5px solid #e2e6ea;border-radius:9px;padding:10px;text-align:center}
+.feat-i{font-size:16px;color:var(--gd);display:block;margin-bottom:4px}
+.feat-l{font-size:9px;color:#6c757d;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.err-msg{color:var(--rd);font-size:12px;text-align:center;padding:8px 12px;background:#fdf0f0;border-radius:7px;margin:-8px 22px 14px;word-break:break-word}
+.api-key-bar{display:flex;align-items:center;gap:6px;font-size:11px;color:#6c757d;background:#fff;border:.5px solid #e2e6ea;border-radius:8px;padding:7px 12px;max-width:560px;width:100%}
+.api-dot{width:7px;height:7px;border-radius:50%;background:var(--gr);flex-shrink:0}
+.api-key-bar span{flex:1}
+.api-key-bar button{font-size:10px;background:none;border:none;color:var(--gd);cursor:pointer;font-weight:700}
+.pr{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:2rem;background:#F0F2F5}
+.pr-ring{width:68px;height:68px;border:2px solid rgba(201,168,76,.2);border-top:2px solid var(--gd);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pr-t{font-size:20px;color:#1a1a2e;font-family:Georgia,serif}
+.pr-s{font-size:12px;color:#6c757d}
+.pr-tasks{display:flex;flex-direction:column;gap:8px;margin-top:8px;width:100%;max-width:340px}
+.pr-task{display:flex;align-items:center;gap:10px;font-size:12px;padding:8px 12px;border-radius:7px;background:#fff;border:.5px solid #e2e6ea}
+.tk-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tk-done{background:var(--gr)}
+.tk-run{background:var(--gd);animation:blink 1s ease-in-out infinite}
+.tk-wait{background:#ced4da}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.res{padding:18px 14px;background:#F0F2F5;min-height:100vh}
+.bar{display:flex;align-items:center;justify-content:space-between;max-width:980px;margin:0 auto 14px;flex-wrap:wrap;gap:8px}
+.bar-brand{font-size:11px;color:#6c757d;display:flex;align-items:center;gap:6px}
+.bar-brand b{color:var(--gd)}
+.bar-btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{padding:7px 13px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;border:.5px solid #e2e6ea;background:#fff;color:#1a1a2e;display:flex;align-items:center;gap:5px;transition:background .15s;white-space:nowrap}
+.btn:hover{background:#e9ecef}
+.btn.star{background:linear-gradient(90deg,var(--gd),var(--gd2));color:var(--nv);border-color:var(--gd);font-weight:800;font-size:12px;padding:8px 16px}
+.tabs{display:flex;max-width:980px;margin:0 auto 16px;border-bottom:2px solid #e2e6ea}
+.tab{padding:9px 18px;font-size:12px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;color:#6c757d;transition:all .15s}
+.tab.active{color:var(--nv);border-bottom-color:var(--gd)}
+input[type="file"]{display:none}
+.cv-doc{max-width:980px;margin:0 auto;background:#fff;box-shadow:0 6px 40px rgba(0,0,0,.12);border-radius:3px;display:flex;min-height:1050px;overflow:hidden}
+.cv-sb{width:295px;min-width:295px;background:var(--nv);display:flex;flex-direction:column}
+.sb-hdr{background:var(--nv2);padding:26px 22px 22px}
+.sb-fy{display:flex;align-items:center;gap:7px;margin-bottom:14px}
+.sb-fy-b{width:26px;height:26px;background:var(--gd);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--nv)}
+.sb-fy-t{font-size:9px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.av{width:64px;height:64px;border-radius:50%;background:var(--gd);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--nv);font-family:Georgia,serif;border:2px solid rgba(255,255,255,.12);margin-bottom:10px}
+.sb-name{font-size:18px;font-weight:700;color:#fff;font-family:Georgia,serif;line-height:1.2;margin-bottom:3px}
+.sb-ttl{font-size:10px;color:var(--gd);text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+.elite-b{display:inline-flex;align-items:center;background:linear-gradient(90deg,var(--gd),var(--gd2));color:var(--nv);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:3px;margin-top:7px}
+.sb-body{padding:0 22px 30px;flex:1}
+.sb-sec{margin-top:18px}
+.sb-lbl{font-size:8px;color:var(--gd);text-transform:uppercase;letter-spacing:2.5px;font-weight:700;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid rgba(201,168,76,.18)}
+.ci{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.ci-i{width:24px;height:24px;background:rgba(255,255,255,.07);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gd)}
+.ci-t{font-size:10px;color:rgba(255,255,255,.68);padding-top:4px;word-break:break-all}
+.meta-r{display:flex;justify-content:space-between;margin-bottom:6px}
+.mk{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.4px}
+.mv{font-size:10px;color:rgba(255,255,255,.78);font-weight:700}
+.lr{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.ln{font-size:11px;color:rgba(255,255,255,.8)}
+.ll{font-size:8px;color:var(--gd);background:rgba(201,168,76,.14);padding:2px 6px;border-radius:2px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.vc{display:inline-block;padding:2px 7px;background:rgba(255,255,255,.07);border-radius:3px;font-size:9px;color:rgba(255,255,255,.65);margin:2px 2px 0 0}
+.di{margin-bottom:7px}
+.dn{font-size:10px;color:rgba(255,255,255,.78)}
+.de{font-size:9px;color:rgba(255,255,255,.35);margin-top:1px}
+.cv-main{flex:1;padding:34px 32px 38px}
+.cs{margin-bottom:22px}
+.cs-t{font-size:9px;text-transform:uppercase;letter-spacing:2.5px;font-weight:700;color:var(--nv);padding-bottom:6px;border-bottom:2px solid var(--gd);display:inline-block;margin-bottom:12px}
+.profile-t{font-size:13px;color:#444;line-height:1.78}
+.vc-card{background:#F4F6F9;border-radius:7px;padding:12px 14px;margin-bottom:10px;border-left:3px solid var(--gd)}
+.vch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;flex-wrap:wrap;gap:5px}
+.vcr{font-size:13px;font-weight:700;color:var(--nv)}
+.vcp{font-size:9px;color:var(--gd);background:rgba(201,168,76,.12);padding:2px 7px;border-radius:3px;font-weight:700;white-space:nowrap}
+.vcv{font-size:11px;color:#555;margin-bottom:6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.vccs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}
+.vcc{font-size:9px;font-weight:600;padding:2px 7px;border-radius:3px}
+.vcc.tp{background:rgba(11,25,48,.08);color:var(--nv)}
+.vcc.lo{background:rgba(201,168,76,.15);color:#7a5a00}
+.vcc.fl{background:rgba(11,25,48,.05);color:#444}
+.vb{list-style:none}
+.vb li{font-size:12px;color:#555;padding:2px 0 2px 12px;position:relative;line-height:1.6}
+.vb li::before{content:'▸';position:absolute;left:0;color:var(--gd);font-size:9px;top:4px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:7px}
+.cc{background:#F4F6F9;border-radius:6px;padding:9px 11px;border:1px solid rgba(201,168,76,.2)}
+.ccn{font-size:11px;font-weight:700;color:var(--nv);margin-bottom:2px}
+.ccd{font-size:9px;color:#777}
+.cce{font-size:9px;margin-top:3px;padding:1px 5px;border-radius:2px;font-weight:600;display:inline-block;background:rgba(39,174,96,.1);color:#1a7a3c}
+.sw{display:flex;flex-wrap:wrap;gap:5px}
+.sp{font-size:10px;padding:3px 9px;border-radius:3px;background:rgba(11,25,48,.07);color:var(--nv);font-weight:600}
+.er{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:3px}
+.ed{font-size:12px;font-weight:700;color:var(--nv)}
+.ei{font-size:10px;color:#777;margin-top:2px}
+.ep{font-size:9px;color:var(--gd);font-weight:700;white-space:nowrap}
+.an-doc{max-width:980px;margin:0 auto;background:#fff;box-shadow:0 6px 40px rgba(0,0,0,.12);border-radius:3px;min-height:1050px}
+.an-hdr{background:var(--nv);padding:28px 36px 24px;display:flex;align-items:center;justify-content:space-between}
+.an-fy{display:flex;align-items:center;gap:10px}
+.an-fy-b{width:36px;height:36px;background:var(--gd);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--nv)}
+.an-fy-nm{font-size:13px;font-weight:700;color:#fff;font-family:Georgia,serif}
+.an-fy-sub{font-size:9px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:2px}
+.an-date{font-size:10px;color:rgba(255,255,255,.45);text-align:right}
+.an-doc-type{font-size:11px;color:var(--gd);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-top:2px;text-align:right}
+.an-sub{background:var(--nv2);padding:16px 36px;display:flex;align-items:center;justify-content:space-between}
+.an-cand{font-size:17px;font-weight:700;color:#fff;font-family:Georgia,serif}
+.an-cand-ttl{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px}
+.an-elite{display:inline-flex;align-items:center;background:linear-gradient(90deg,var(--gd),var(--gd2));color:var(--nv);font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:3px}
+.an-std{display:inline-flex;align-items:center;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);font-size:9px;font-weight:700;padding:4px 10px;border-radius:3px}
+.an-body{padding:28px 36px}
+.an-sec{margin-bottom:24px}
+.an-sec-t{font-size:9px;font-weight:700;color:var(--nv);text-transform:uppercase;letter-spacing:2.5px;padding-bottom:6px;border-bottom:2px solid var(--gd);display:inline-block;margin-bottom:14px}
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.ex-box{background:#F4F6F9;border-radius:7px;padding:10px 12px}
+.ex-k{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+.ex-v{font-size:11px;font-weight:700;color:var(--nv)}
+.ex-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ex-chip{font-size:10px;padding:3px 8px;background:rgba(11,25,48,.07);border-radius:3px;color:var(--nv);font-weight:600}
+.ex-profile{font-size:13px;color:#444;line-height:1.75;margin-top:10px;padding:12px 14px;background:#F4F6F9;border-left:3px solid var(--gd);border-radius:0 6px 6px 0}
+.score-t{width:100%;border-collapse:collapse;font-size:12px}
+.score-t th{text-align:left;padding:8px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:var(--nv);color:rgba(255,255,255,.7)}
+.score-t td{padding:9px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.score-t tr:nth-child(even) td{background:#fafafa}
+.score-t tr.total td{background:rgba(201,168,76,.08);font-weight:700;border-top:2px solid var(--gd)}
+.st-stars{color:var(--gd);font-size:14px;letter-spacing:1px}
+.traj-t{width:100%;border-collapse:collapse;font-size:12px}
+.traj-t th{text-align:left;padding:8px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:var(--nv);color:rgba(255,255,255,.7)}
+.traj-t td{padding:9px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.traj-t tr:nth-child(even) td{background:#fafafa}
+.traj-v{font-weight:700;color:var(--nv)}
+.traj-p{font-size:10px;color:var(--gd);font-weight:700;white-space:nowrap}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pl-box{background:#F4F6F9;border-radius:7px;padding:14px 16px}
+.pl-t{font-size:9px;font-weight:700;color:var(--nv);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.pl-item{font-size:12px;color:#444;padding:3px 0 3px 12px;position:relative}
+.pl-item::before{content:'▸';position:absolute;left:0;color:var(--gd);font-size:10px}
+.pl-kv{display:flex;gap:8px;margin-bottom:6px;align-items:flex-start}
+.pl-k{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.5px;width:80px;flex-shrink:0;padding-top:1px}
+.pl-v{font-size:12px;color:var(--nv);font-weight:700}
+.sal-t{width:100%;border-collapse:collapse;font-size:12px}
+.sal-t th{text-align:left;padding:7px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:var(--nv);color:rgba(255,255,255,.7)}
+.sal-t td{padding:8px 10px;border-bottom:1px solid #f0f0f0}
+.sal-t tr:nth-child(even) td{background:#fafafa}
+.sal-lo{color:var(--rd);font-weight:700}
+.sal-hi{color:var(--gr);font-weight:700}
+.msg-box{background:#F4F6F9;border-radius:8px;padding:16px;border-left:3px solid var(--gd);font-size:13px;color:#333;line-height:1.7;font-style:italic}
+.miss-box{background:#fdf0f0;border-radius:7px;padding:12px 14px}
+.miss-item{font-size:12px;color:var(--rd);padding:2px 0 2px 14px;position:relative}
+.miss-item::before{content:'✗';position:absolute;left:0;color:var(--rd)}
+.std-box{background:#fff8e1;border-radius:8px;padding:16px;border-left:3px solid #f39c12;font-size:13px;color:#7a5a00;line-height:1.7}
+.an-footer{padding:16px 36px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.an-ft{font-size:9px;color:#aaa;text-transform:uppercase;letter-spacing:1px}
+.conf{font-size:9px;color:var(--gd);font-weight:700;text-transform:uppercase;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useRef,useEffect}=React;
+const stars=n=>"★".repeat(Math.floor(n))+(n%1>=.4?"½":"")+"☆".repeat(5-Math.ceil(n));
+const today=()=>new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"});
+const MODEL="claude-sonnet-4-5";
+
+const SVG={
+  mail:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+  phone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 13.29 21 19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+  pin:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  link:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+};
+
+const PRINT_CSS=`*{box-sizing:border-box;margin:0;padding:0}body{font-family:sans-serif;background:#fff}@page{size:A4;margin:0}.page-break{page-break-after:always;display:block;height:0;clear:both}.cv-doc{display:flex;min-height:1120px;overflow:hidden;background:#fff}.cv-sb{width:295px;min-width:295px;background:#0B1930;display:flex;flex-direction:column}.sb-hdr{background:#152847;padding:26px 22px 22px}.sb-fy{display:flex;align-items:center;gap:7px;margin-bottom:14px}.sb-fy-b{width:26px;height:26px;background:#C9A84C;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#0B1930}.sb-fy-t{font-size:9px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:2px;font-weight:600}.av{width:64px;height:64px;border-radius:50%;background:#C9A84C;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#0B1930;font-family:Georgia,serif;border:2px solid rgba(255,255,255,.12);margin-bottom:10px}.sb-name{font-size:18px;font-weight:700;color:#fff;font-family:Georgia,serif;line-height:1.2;margin-bottom:3px}.sb-ttl{font-size:10px;color:#C9A84C;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}.elite-b{display:inline-flex;align-items:center;background:linear-gradient(90deg,#C9A84C,#DEB566);color:#0B1930;font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:3px;margin-top:7px}.sb-body{padding:0 22px 30px;flex:1}.sb-sec{margin-top:18px}.sb-lbl{font-size:8px;color:#C9A84C;text-transform:uppercase;letter-spacing:2.5px;font-weight:700;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid rgba(201,168,76,.18)}.ci{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}.ci-i{width:24px;height:24px;background:rgba(255,255,255,.07);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#C9A84C}.ci-t{font-size:10px;color:rgba(255,255,255,.68);padding-top:4px;word-break:break-all}.meta-r{display:flex;justify-content:space-between;margin-bottom:6px}.mk{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase}.mv{font-size:10px;color:rgba(255,255,255,.78);font-weight:700}.lr{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.ln{font-size:11px;color:rgba(255,255,255,.8)}.ll{font-size:8px;color:#C9A84C;background:rgba(201,168,76,.14);padding:2px 6px;border-radius:2px;font-weight:700;text-transform:uppercase}.vc-chip{display:inline-block;padding:2px 7px;background:rgba(255,255,255,.07);border-radius:3px;font-size:9px;color:rgba(255,255,255,.65);margin:2px 2px 0 0}.di{margin-bottom:7px}.dn{font-size:10px;color:rgba(255,255,255,.78)}.de{font-size:9px;color:rgba(255,255,255,.35);margin-top:1px}.cv-main{flex:1;padding:34px 32px 38px}.cs{margin-bottom:22px}.cs-t{font-size:9px;text-transform:uppercase;letter-spacing:2.5px;font-weight:700;color:#0B1930;padding-bottom:6px;border-bottom:2px solid #C9A84C;display:inline-block;margin-bottom:12px}.profile-t{font-size:13px;color:#444;line-height:1.78}.vc-card{background:#F4F6F9;border-radius:7px;padding:12px 14px;margin-bottom:10px;border-left:3px solid #C9A84C}.vch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px;flex-wrap:wrap;gap:5px}.vcr{font-size:13px;font-weight:700;color:#0B1930}.vcp{font-size:9px;color:#C9A84C;background:rgba(201,168,76,.12);padding:2px 7px;border-radius:3px;font-weight:700;white-space:nowrap}.vcv{font-size:11px;color:#555;margin-bottom:6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.vccs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}.vcc{font-size:9px;font-weight:600;padding:2px 7px;border-radius:3px}.vcc.tp{background:rgba(11,25,48,.08);color:#0B1930}.vcc.lo{background:rgba(201,168,76,.15);color:#7a5a00}.vcc.fl{background:rgba(11,25,48,.05);color:#444}.vb{list-style:none}.vb li{font-size:12px;color:#555;padding:2px 0 2px 12px;position:relative;line-height:1.6}.vb li::before{content:'▸';position:absolute;left:0;color:#C9A84C;font-size:9px;top:4px}.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.cc{background:#F4F6F9;border-radius:6px;padding:9px 11px;border:1px solid rgba(201,168,76,.2)}.ccn{font-size:11px;font-weight:700;color:#0B1930;margin-bottom:2px}.ccd{font-size:9px;color:#777}.cce{font-size:9px;margin-top:3px;padding:1px 5px;border-radius:2px;font-weight:600;display:inline-block;background:rgba(39,174,96,.1);color:#1a7a3c}.sw{display:flex;flex-wrap:wrap;gap:5px}.sp{font-size:10px;padding:3px 9px;border-radius:3px;background:rgba(11,25,48,.07);color:#0B1930;font-weight:600}.er{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:3px}.ed{font-size:12px;font-weight:700;color:#0B1930}.ei{font-size:10px;color:#777;margin-top:2px}.ep{font-size:9px;color:#C9A84C;font-weight:700;white-space:nowrap}.an-doc{background:#fff;min-height:1120px}.an-hdr{background:#0B1930;padding:28px 36px 24px;display:flex;align-items:center;justify-content:space-between}.an-fy{display:flex;align-items:center;gap:10px}.an-fy-b{width:36px;height:36px;background:#C9A84C;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#0B1930}.an-fy-nm{font-size:13px;font-weight:700;color:#fff;font-family:Georgia,serif}.an-fy-sub{font-size:9px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:2px}.an-date{font-size:10px;color:rgba(255,255,255,.45);text-align:right}.an-doc-type{font-size:11px;color:#C9A84C;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-top:2px;text-align:right}.an-sub{background:#152847;padding:16px 36px;display:flex;align-items:center;justify-content:space-between}.an-cand{font-size:17px;font-weight:700;color:#fff;font-family:Georgia,serif}.an-cand-ttl{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px}.an-elite{display:inline-flex;align-items:center;background:linear-gradient(90deg,#C9A84C,#DEB566);color:#0B1930;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:3px}.an-std{display:inline-flex;align-items:center;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);font-size:9px;font-weight:700;padding:4px 10px;border-radius:3px}.an-body{padding:28px 36px}.an-sec{margin-bottom:24px}.an-sec-t{font-size:9px;font-weight:700;color:#0B1930;text-transform:uppercase;letter-spacing:2.5px;padding-bottom:6px;border-bottom:2px solid #C9A84C;display:inline-block;margin-bottom:14px}.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}.ex-box{background:#F4F6F9;border-radius:7px;padding:10px 12px}.ex-k{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}.ex-v{font-size:11px;font-weight:700;color:#0B1930}.ex-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.ex-chip{font-size:10px;padding:3px 8px;background:rgba(11,25,48,.07);border-radius:3px;color:#0B1930;font-weight:600}.ex-profile{font-size:13px;color:#444;line-height:1.75;margin-top:10px;padding:12px 14px;background:#F4F6F9;border-left:3px solid #C9A84C;border-radius:0 6px 6px 0}.score-t{width:100%;border-collapse:collapse;font-size:12px}.score-t th{text-align:left;padding:8px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:#0B1930;color:rgba(255,255,255,.7)}.score-t td{padding:9px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}.score-t tr:nth-child(even) td{background:#fafafa}.score-t tr.total td{background:rgba(201,168,76,.08);font-weight:700;border-top:2px solid #C9A84C}.st-stars{color:#C9A84C;font-size:14px;letter-spacing:1px}.traj-t{width:100%;border-collapse:collapse;font-size:12px}.traj-t th{text-align:left;padding:8px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:#0B1930;color:rgba(255,255,255,.7)}.traj-t td{padding:9px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}.traj-t tr:nth-child(even) td{background:#fafafa}.traj-v{font-weight:700;color:#0B1930}.traj-p{font-size:10px;color:#C9A84C;font-weight:700;white-space:nowrap}.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pl-box{background:#F4F6F9;border-radius:7px;padding:14px 16px}.pl-t{font-size:9px;font-weight:700;color:#0B1930;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}.pl-item{font-size:12px;color:#444;padding:3px 0 3px 12px;position:relative}.pl-item::before{content:'▸';position:absolute;left:0;color:#C9A84C;font-size:10px}.pl-kv{display:flex;gap:8px;margin-bottom:6px;align-items:flex-start}.pl-k{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.5px;width:80px;flex-shrink:0;padding-top:1px}.pl-v{font-size:12px;color:#0B1930;font-weight:700}.sal-t{width:100%;border-collapse:collapse;font-size:12px}.sal-t th{text-align:left;padding:7px 10px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:#0B1930;color:rgba(255,255,255,.7)}.sal-t td{padding:8px 10px;border-bottom:1px solid #f0f0f0}.sal-t tr:nth-child(even) td{background:#fafafa}.sal-lo{color:#c0392b;font-weight:700}.sal-hi{color:#27ae60;font-weight:700}.msg-box{background:#F4F6F9;border-radius:8px;padding:16px;border-left:3px solid #C9A84C;font-size:13px;color:#333;line-height:1.7;font-style:italic}.miss-box{background:#fdf0f0;border-radius:7px;padding:12px 14px}.miss-item{font-size:12px;color:#c0392b;padding:2px 0 2px 14px;position:relative}.miss-item::before{content:'✗';position:absolute;left:0;color:#c0392b}.std-box{background:#fff8e1;border-radius:8px;padding:16px;border-left:3px solid #f39c12;font-size:13px;color:#7a5a00;line-height:1.7}.an-footer{padding:16px 36px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center}.an-ft{font-size:9px;color:#aaa;text-transform:uppercase;letter-spacing:1px}.conf{font-size:9px;color:#C9A84C;font-weight:700;text-transform:uppercase;letter-spacing:2px}`;
+
+function genCVHTML(cv,date){
+  if(!cv)return"";
+  const c=cv.contact||{};
+  const ini=(cv.initials||cv.name||"").replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase()||"??";
+  const contacts=[{i:SVG.mail,v:c.email},{i:SVG.phone,v:c.phone},{i:SVG.pin,v:c.location},{i:SVG.link,v:c.linkedin||c.website}].filter(x=>x.v);
+  return`<div class="cv-doc"><div class="cv-sb"><div class="sb-hdr"><div class="sb-fy"><div class="sb-fy-b">FY</div><div class="sb-fy-t">Freelance Yachting</div></div><div class="av">${ini}</div><div class="sb-name">${cv.name||""}</div><div class="sb-ttl">${cv.title||""}</div>${cv.elite_eligible?'<div class="elite-b">★ Elite 30 Profile</div>':""}</div><div class="sb-body">${contacts.length?`<div class="sb-sec"><div class="sb-lbl">Contact</div>${contacts.map(x=>`<div class="ci"><div class="ci-i">${x.i}</div><div class="ci-t">${x.v}</div></div>`).join("")}</div>`:""} ${cv.nationality||cv.sea_time?`<div class="sb-sec"><div class="sb-lbl">Personal</div>${cv.nationality?`<div class="meta-r"><span class="mk">Nationality</span><span class="mv">${cv.nationality}</span></div>`:""} ${cv.date_of_birth?`<div class="meta-r"><span class="mk">D.O.B.</span><span class="mv">${cv.date_of_birth}</span></div>`:""} ${cv.sea_time?`<div class="meta-r"><span class="mk">Sea Time</span><span class="mv">${cv.sea_time}</span></div>`:""}</div>`:""} ${(cv.languages||[]).length?`<div class="sb-sec"><div class="sb-lbl">Languages</div>${cv.languages.map(l=>`<div class="lr"><span class="ln">${l.language}</span><span class="ll">${l.level}</span></div>`).join("")}</div>`:""} ${(cv.visas||[]).length?`<div class="sb-sec"><div class="sb-lbl">Visas</div><div>${cv.visas.map(v=>`<span class="vc-chip">${v}</span>`).join("")}</div></div>`:""} ${(cv.documents||[]).length?`<div class="sb-sec"><div class="sb-lbl">Documents</div>${cv.documents.map(d=>`<div class="di"><div class="dn">${d.name||d}</div>${d.expiry?`<div class="de">Exp: ${d.expiry}</div>`:""}</div>`).join("")}</div>`:""}</div></div><div class="cv-main">${cv.summary?`<div class="cs"><div class="cs-t">Professional Profile</div><p class="profile-t">${cv.summary}</p></div>`:""} ${(cv.vessel_experience||[]).length?`<div class="cs"><div class="cs-t">Vessel Experience</div>${cv.vessel_experience.map(v=>`<div class="vc-card"><div class="vch"><div class="vcr">${v.role}</div>${v.period?`<div class="vcp">${v.period}</div>`:""}</div><div class="vcv"><strong style="color:#0B1930">${v.vessel||""}</strong>${v.location?` <span style="color:#ccc">·</span> ${v.location}`:""}</div>${v.type||v.loa||v.flag?`<div class="vccs">${v.type?`<span class="vcc tp">${v.type}</span>`:""}${v.loa?`<span class="vcc lo">${v.loa}</span>`:""}${v.flag?`<span class="vcc fl">${v.flag}</span>`:""}</div>`:""} ${(v.highlights||[]).length?`<ul class="vb">${v.highlights.map(h=>`<li>${h}</li>`).join("")}</ul>`:""}</div>`).join("")}</div>`:""} ${(cv.maritime_certifications||[]).length?`<div class="cs"><div class="cs-t">Maritime Certifications</div><div class="cg">${cv.maritime_certifications.map(c=>`<div class="cc"><div class="ccn">${c.name}</div>${c.issuer?`<div class="ccd">${c.issuer}</div>`:""} ${c.expiry?`<span class="cce">Exp: ${c.expiry}</span>`:""}</div>`).join("")}</div></div>`:""} ${(cv.stcw_training||[]).length?`<div class="cs"><div class="cs-t">STCW Training</div><div class="sw">${cv.stcw_training.map(s=>`<span class="sp">✓ ${s}</span>`).join("")}</div></div>`:""} ${(cv.education||[]).length?`<div class="cs"><div class="cs-t">Education</div>${cv.education.map(e=>`<div class="er"><div><div class="ed">${e.degree}${e.field?` — ${e.field}`:""}</div><div class="ei">${e.institution}</div></div>${e.period?`<div class="ep">${e.period}</div>`:""}</div>`).join("")}</div>`:""}</div></div>`;
+}
+
+function genAnHTML(an,date){
+  if(!an)return"";
+  const elite=an.tier==="ELITE";const gs=an.global_score||0;const es=an.executive_summary||{};const pl=an.placement||{};
+  return`<div class="an-doc"><div class="an-hdr"><div class="an-fy"><div class="an-fy-b">FY</div><div><div class="an-fy-nm">Freelance Yachting</div><div class="an-fy-sub">Maritime Talent Platform</div></div></div><div><div class="an-date">${date}</div><div class="an-doc-type">Strategic Analysis</div></div></div><div class="an-sub"><div><div class="an-cand">${an.candidate_name||""}</div><div class="an-cand-ttl">${an.position||""}</div></div><div>${elite?`<div class="an-elite">★ Elite 30 — ${stars(gs)}</div>`:`<div class="an-std">Standard Profile</div>`}</div></div><div class="an-body">${!elite&&an.standard_reason?`<div class="an-sec"><div class="an-sec-t">Assessment</div><div class="std-box">${an.standard_reason}</div></div>`:""} ${elite?`<div class="an-sec"><div class="an-sec-t">Executive Summary</div><div class="ex-grid">${es.nationality?`<div class="ex-box"><div class="ex-k">Nationality</div><div class="ex-v">${es.nationality}</div></div>`:""} ${es.availability?`<div class="ex-box"><div class="ex-k">Availability</div><div class="ex-v">${es.availability}</div></div>`:""} ${(es.passports||[]).length?`<div class="ex-box"><div class="ex-k">Passports</div><div class="ex-v">${es.passports.join(", ")}</div></div>`:""}</div>${(es.visas||[]).length?`<div class="ex-chips">${es.visas.map(v=>`<span class="ex-chip">${v}</span>`).join("")}</div>`:""} ${es.profile?`<div class="ex-profile">${es.profile}</div>`:""}</div><div class="an-sec"><div class="an-sec-t">Performance Scores</div><table class="score-t"><thead><tr><th>Criterion</th><th>Score</th><th>Assessment</th></tr></thead><tbody>${(an.scores||[]).map(s=>`<tr><td><strong>${s.criterion}</strong></td><td><span class="st-stars">${stars(s.score)}</span></td><td style="color:#555">${s.comment}</td></tr>`).join("")}<tr class="total"><td><strong>Overall Score</strong></td><td><span class="st-stars" style="font-size:16px">${stars(gs)}</span></td><td style="color:#0B1930;font-weight:700">${gs.toFixed(1)} / 5.0 — ${an.tier}</td></tr></tbody></table></div>${(an.trajectory||[]).length?`<div class="an-sec"><div class="an-sec-t">Career Trajectory</div><table class="traj-t"><thead><tr><th>Vessel</th><th>Period</th><th>Role</th><th>Key Highlight</th></tr></thead><tbody>${an.trajectory.map(t=>`<tr><td class="traj-v">${t.vessel}</td><td class="traj-p">${t.period}</td><td>${t.role}</td><td style="color:#555;font-size:11px">${t.highlight}</td></tr>`).join("")}</tbody></table></div>`:""}<div class="an-sec"><div class="an-sec-t">Placement Strategy</div><div class="pl-grid"><div class="pl-box"><div class="pl-t">Questions to Ask</div>${(pl.questions||[]).map(q=>`<div class="pl-item">${q}</div>`).join("")}${(pl.references||[]).length?`<div class="pl-t" style="margin-top:12px">References to Check</div>${pl.references.map(r=>`<div class="pl-item">${r}</div>`).join("")}`:""}</div><div class="pl-box"><div class="pl-t">Target Placement</div>${pl.ideal_role?`<div class="pl-kv"><span class="pl-k">Role</span><span class="pl-v">${pl.ideal_role}</span></div>`:""} ${pl.yacht_size?`<div class="pl-kv"><span class="pl-k">Yacht Size</span><span class="pl-v">${pl.yacht_size}</span></div>`:""} ${(pl.zones||[]).length?`<div class="pl-kv"><span class="pl-k">Zones</span><span class="pl-v">${pl.zones.join(" · ")}</span></div>`:""}</div></div></div>${(pl.salary||[]).length?`<div class="an-sec"><div class="an-sec-t">Salary Benchmark</div><table class="sal-t"><thead><tr><th>Position</th><th>Low</th><th>High</th><th>Notes</th></tr></thead><tbody>${pl.salary.map(s=>`<tr><td><strong>${s.role}</strong></td><td class="sal-lo">${s.low}</td><td class="sal-hi">${s.high}</td><td style="color:#777;font-size:11px">${s.notes}</td></tr>`).join("")}</tbody></table></div>`:""} ${(an.missing_documents||[]).length?`<div class="an-sec"><div class="an-sec-t">Missing Documents</div><div class="miss-box">${an.missing_documents.map(d=>`<div class="miss-item">${d}</div>`).join("")}</div></div>`:""} ${an.approach_message?`<div class="an-sec"><div class="an-sec-t">Approach Message — LinkedIn / WhatsApp</div><div class="msg-box">"${an.approach_message}"</div></div>`:""}`:""}</div><div class="an-footer"><div class="an-ft">Freelance Yachting · freelanceyachting.com</div><div class="conf">Confidential</div><div class="an-ft">${date}</div></div></div>`;
+}
+
+function openPrint(html,title){
+  const win=window.open("","_blank","width=1100,height=900,scrollbars=yes");
+  if(!win){alert("Please allow popups for this site, then retry.");return}
+  win.document.open();
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${title}</title><style>${PRINT_CSS}</style></head><body>${html}<script>window.addEventListener('load',function(){setTimeout(function(){window.focus();window.print();},700);});<\/script></body></html>`);
+  win.document.close();
+}
+
+async function callAPI(apiKey,sys,b64){
+  let r,d;
+  try{
+    r=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:MODEL,max_tokens:4000,system:sys,messages:[{role:"user",content:[{type:"document",source:{type:"base64",media_type:"application/pdf",data:b64}},{type:"text",text:"Analyse and return only the JSON object."}]}]})
+    });
+  }catch(fe){throw new Error("Network error — "+fe.message)}
+  try{d=await r.json()}catch(e){throw new Error("HTTP "+r.status+" — invalid response")}
+  if(!r.ok){const msg=d?.error?.message||d?.error?.type||JSON.stringify(d);throw new Error("API "+r.status+" — "+msg)}
+  const raw=d.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();
+  return JSON.parse(raw.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/\s*```$/i,"").trim());
+}
+
+const CV_SYS=`Maritime HR specialist for Freelance Yachting. Extract ALL CV info and return a SINGLE pure JSON object — no markdown, start with { end with }.
+{"name":"","title":"","initials":"2 chars","nationality":"","date_of_birth":"","sea_time":"","elite_eligible":false,"summary":"3-sentence compelling profile, enhance if weak","contact":{"email":"","phone":"","location":"","linkedin":""},"vessel_experience":[{"vessel":"M/Y Name","type":"Motor Yacht","loa":"72m","flag":"Cayman Islands","role":"","period":"","location":"","highlights":["Action-verb bullet"]}],"maritime_certifications":[{"name":"OOW 3000GT","issuer":"MCA","number":"","expiry":"MM/YYYY"}],"stcw_training":["Basic Safety Training"],"documents":[{"name":"ENG1 Medical","expiry":"MM/YYYY"}],"education":[{"institution":"","degree":"","field":"","period":"","grade":""}],"languages":[{"language":"","level":"Native/Fluent/Professional/Basic"}],"visas":["Schengen"],"skills":[]}
+Rules: elite_eligible=true if 80m+ OR 5yrs senior OR COC>OOW. Strong past-tense verbs in bullets. Preserve names/dates exactly. Empty="".`;
+
+const AN_SYS=`COO of Freelance Yachting premium superyacht platform. Analyse this CV and return a SINGLE pure JSON object — no markdown, start with { end with }.
+{"tier":"ELITE or STANDARD","global_score":4.5,"candidate_name":"","position":"","executive_summary":{"nationality":"","availability":"Immediate / X weeks notice","passports":["EU Passport"],"visas":["Schengen"],"profile":"2-sentence direct value proposition"},"scores":[{"criterion":"Navigation & Sea Areas","score":4,"comment":"Med, Caribbean"},{"criterion":"COC / STCW Level","score":5,"comment":"OOW 3000GT MCA"},{"criterion":"Document Portfolio","score":3,"comment":"ENG1 unknown"},{"criterion":"Languages","score":4,"comment":"English fluent"},{"criterion":"Maturity / Readiness","score":5,"comment":"Senior officer"}],"trajectory":[{"vessel":"M/Y Name","period":"2022-2024","role":"Chief Officer","highlight":"72m motor · 12 crew"}],"placement":{"questions":["Q1","Q2","Q3"],"references":["Ref 1"],"ideal_role":"Chief Officer","yacht_size":"60-90m","zones":["Mediterranean","Caribbean"],"salary":[{"role":"Chief Officer 60-80m","low":"5500 EUR","high":"7500 EUR","notes":"DOE"}]},"approach_message":"3-sentence LinkedIn/WhatsApp message in English, professional and direct","missing_documents":["ENG1 Medical"],"standard_reason":""}
+ELITE: score>=4.5 AND (COC>=OOW500GT OR 3+yrs 50m+ OR multi-zone visas). STANDARD: standard_reason only, direct no-fluff. NEVER mention Indian Ocean or Reunion Island.`;
+
+function ApiKeyScreen({onSave}){
+  const [key,setKey]=useState(localStorage.getItem("fy_api_key")||"");
+  const [err,setErr]=useState("");
+  const save=()=>{
+    const k=key.trim();
+    if(!k.startsWith("sk-ant-")){setErr("Invalid key — must start with sk-ant-");return}
+    localStorage.setItem("fy_api_key",k);onSave(k);
+  };
+  return(<div className="api-screen"><div className="api-card">
+    <div className="api-top"><div className="fy-row"><div className="fy-box">FY</div><div className="fy-name">Freelance Yachting</div></div><h2>CV Package Generator</h2><p>Enter your Anthropic API key from console.anthropic.com</p></div>
+    <div className="api-body">
+      <label className="api-label">Anthropic API Key</label>
+      <input className="api-input" type="password" placeholder="sk-ant-api03-..." value={key} onChange={e=>setKey(e.target.value)} onKeyDown={e=>e.key==="Enter"&&save()}/>
+      <div className="api-hint">Get your key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> → API Keys · Stored locally in your browser</div>
+      {err&&<div className="api-err">{err}</div>}
+      <button className="api-btn" onClick={save}><em>★ </em>Activate</button>
+      {localStorage.getItem("fy_api_key")&&<div className="api-stored">✓ A key is already saved</div>}
+    </div>
+  </div></div>);
+}
+
+function UploadScreen({onFile,err,apiKey,onChangeKey}){
+  const [drag,setDrag]=useState(false);const ref=useRef();
+  const masked=apiKey?`sk-ant-...${apiKey.slice(-6)}`:"";
+  return(<div className="up">
+    <div className="fy-header"><div className="fy-logo"><div className="fy-logo-box">FY</div><div className="fy-nm">Freelance Yachting</div></div><div className="fy-tag">Full Package Generator · Maritime Elite</div></div>
+    <div className="up-card">
+      <div className="up-top"><div className="up-badge">★ One-Click Full Package</div><h1>Upload CV — Get Everything</h1><p>Reformatted Maritime CV + Strategic Analysis · Dual AI · Single PDF</p></div>
+      <div className={`dz${drag?" on":""}`} onDragOver={e=>{e.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);e.dataTransfer.files[0]&&onFile(e.dataTransfer.files[0])}} onClick={()=>ref.current.click()}>
+        <div className="dz-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" strokeWidth="1.5" width="26" height="26"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <div className="dz-main">Drag & drop your CV PDF here</div><div className="dz-sub">Any maritime CV · Dual AI engines · One-click full PDF output</div>
+      </div>
+      {err&&<div className="err-msg">{err}</div>}
+      <button className="up-btn" onClick={()=>ref.current.click()}><em>⬆ </em>Select PDF File</button>
+      <input ref={ref} type="file" accept=".pdf,application/pdf" onChange={e=>e.target.files[0]&&onFile(e.target.files[0])}/>
+    </div>
+    <div className="feats">{[["⚓","Maritime CV"],["◈","Elite Scoring"],["⬡","Placement"],["★","Salary Bench"],["◉","Full Package"]].map(([ic,lb])=><div key={lb} className="feat"><span className="feat-i">{ic}</span><span className="feat-l">{lb}</span></div>)}</div>
+    <div className="api-key-bar"><div className="api-dot"/><span>API Key: {masked}</span><button onClick={onChangeKey}>Change</button></div>
+  </div>);
+}
+
+function Processing({ts}){
+  const steps=["Extracting CV content…","Analysing vessel history…","Generating Elite scoring…","Building placement strategy…","Compiling salary benchmarks…"];
+  const [s,setS]=useState(0);
+  useEffect(()=>{const id=setInterval(()=>setS(x=>(x+1)%steps.length),2000);return()=>clearInterval(id)},[]);
+  return(<div className="pr">
+    <div className="pr-ring"/><div className="pr-t">Generating Full Package</div><div className="pr-s">{steps[s]}</div>
+    <div className="pr-tasks">{[{l:"CV Extraction & Reformatting",s:ts.cv},{l:"Strategic Analysis Generation",s:ts.an}].map((t,i)=><div key={i} className="pr-task"><div className={`tk-dot ${t.s==="done"?"tk-done":t.s==="run"?"tk-run":"tk-wait"}`}/><span style={{color:"#1a1a2e"}}>{t.l}</span>{t.s==="done"&&<span style={{marginLeft:"auto",color:"#27ae60",fontSize:11}}>✓</span>}</div>)}</div>
+  </div>);
+}
+
+function CVDocR({cv}){
+  if(!cv)return null;
+  const c=cv.contact||{};const ini=(cv.initials||cv.name||"").replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase()||"??";
+  const SVR={mail:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="12" height="12"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,phone:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="12" height="12"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 13.29 21 19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>,pin:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>,link:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="12" height="12"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>};
+  const contacts=[{i:SVR.mail,v:c.email},{i:SVR.phone,v:c.phone},{i:SVR.pin,v:c.location},{i:SVR.link,v:c.linkedin||c.website}].filter(x=>x.v);
+  return(<div className="cv-doc"><div className="cv-sb"><div className="sb-hdr"><div className="sb-fy"><div className="sb-fy-b">FY</div><div className="sb-fy-t">Freelance Yachting</div></div><div className="av">{ini}</div><div className="sb-name">{cv.name}</div><div className="sb-ttl">{cv.title}</div>{cv.elite_eligible&&<div className="elite-b">★ Elite 30 Profile</div>}</div><div className="sb-body">{contacts.length>0&&<div className="sb-sec"><div className="sb-lbl">Contact</div>{contacts.map((x,i)=><div key={i} className="ci"><div className="ci-i">{x.i}</div><div className="ci-t">{x.v}</div></div>)}</div>}{(cv.nationality||cv.sea_time)&&<div className="sb-sec"><div className="sb-lbl">Personal</div>{cv.nationality&&<div className="meta-r"><span className="mk">Nationality</span><span className="mv">{cv.nationality}</span></div>}{cv.date_of_birth&&<div className="meta-r"><span className="mk">D.O.B.</span><span className="mv">{cv.date_of_birth}</span></div>}{cv.sea_time&&<div className="meta-r"><span className="mk">Sea Time</span><span className="mv">{cv.sea_time}</span></div>}</div>}{(cv.languages||[]).length>0&&<div className="sb-sec"><div className="sb-lbl">Languages</div>{cv.languages.map((l,i)=><div key={i} className="lr"><span className="ln">{l.language}</span><span className="ll">{l.level}</span></div>)}</div>}{(cv.visas||[]).length>0&&<div className="sb-sec"><div className="sb-lbl">Visas</div><div>{cv.visas.map((v,i)=><span key={i} className="vc">{v}</span>)}</div></div>}{(cv.documents||[]).length>0&&<div className="sb-sec"><div className="sb-lbl">Documents</div>{cv.documents.map((d,i)=><div key={i} className="di"><div className="dn">{d.name||d}</div>{d.expiry&&<div className="de">Exp: {d.expiry}</div>}</div>)}</div>}</div></div><div className="cv-main">{cv.summary&&<div className="cs"><div className="cs-t">Professional Profile</div><p className="profile-t">{cv.summary}</p></div>}{(cv.vessel_experience||[]).length>0&&<div className="cs"><div className="cs-t">Vessel Experience</div>{cv.vessel_experience.map((v,i)=><div key={i} className="vc-card"><div className="vch"><div className="vcr">{v.role}</div>{v.period&&<div className="vcp">{v.period}</div>}</div><div className="vcv"><strong style={{color:"#0B1930"}}>{v.vessel}</strong>{v.location&&<><span style={{color:"#ccc"}}>·</span>{v.location}</>}</div>{(v.type||v.loa||v.flag)&&<div className="vccs">{v.type&&<span className="vcc tp">{v.type}</span>}{v.loa&&<span className="vcc lo">{v.loa}</span>}{v.flag&&<span className="vcc fl">{v.flag}</span>}</div>}{(v.highlights||[]).length>0&&<ul className="vb">{v.highlights.map((h,j)=><li key={j}>{h}</li>)}</ul>}</div>)}</div>}{(cv.maritime_certifications||[]).length>0&&<div className="cs"><div className="cs-t">Maritime Certifications</div><div className="cg">{cv.maritime_certifications.map((c,i)=><div key={i} className="cc"><div className="ccn">{c.name}</div>{c.issuer&&<div className="ccd">{c.issuer}</div>}{c.expiry&&<span className="cce">Exp: {c.expiry}</span>}</div>)}</div></div>}{(cv.stcw_training||[]).length>0&&<div className="cs"><div className="cs-t">STCW Training</div><div className="sw">{cv.stcw_training.map((s,i)=><span key={i} className="sp">✓ {s}</span>)}</div></div>}{(cv.education||[]).length>0&&<div className="cs"><div className="cs-t">Education</div>{cv.education.map((e,i)=><div key={i} className="er"><div><div className="ed">{e.degree}{e.field?` — ${e.field}`:""}</div><div className="ei">{e.institution}</div></div>{e.period&&<div className="ep">{e.period}</div>}</div>)}</div>}</div></div>);
+}
+
+function AnDocR({an,date}){
+  if(!an)return null;
+  const elite=an.tier==="ELITE";const gs=an.global_score||0;const es=an.executive_summary||{};const pl=an.placement||{};
+  return(<div className="an-doc"><div className="an-hdr"><div className="an-fy"><div className="an-fy-b">FY</div><div><div className="an-fy-nm">Freelance Yachting</div><div className="an-fy-sub">Maritime Talent Platform</div></div></div><div><div className="an-date">{date}</div><div className="an-doc-type">Strategic Analysis</div></div></div><div className="an-sub"><div><div className="an-cand">{an.candidate_name}</div><div className="an-cand-ttl">{an.position}</div></div><div>{elite?<div className="an-elite">★ Elite 30 — {stars(gs)}</div>:<div className="an-std">Standard Profile</div>}</div></div><div className="an-body">{!elite&&an.standard_reason&&<div className="an-sec"><div className="an-sec-t">Assessment</div><div className="std-box">{an.standard_reason}</div></div>}{elite&&<><div className="an-sec"><div className="an-sec-t">Executive Summary</div><div className="ex-grid">{es.nationality&&<div className="ex-box"><div className="ex-k">Nationality</div><div className="ex-v">{es.nationality}</div></div>}{es.availability&&<div className="ex-box"><div className="ex-k">Availability</div><div className="ex-v">{es.availability}</div></div>}{(es.passports||[]).length>0&&<div className="ex-box"><div className="ex-k">Passports</div><div className="ex-v">{es.passports.join(", ")}</div></div>}</div>{(es.visas||[]).length>0&&<div className="ex-chips">{es.visas.map((v,i)=><span key={i} className="ex-chip">{v}</span>)}</div>}{es.profile&&<div className="ex-profile">{es.profile}</div>}</div>{(an.scores||[]).length>0&&<div className="an-sec"><div className="an-sec-t">Performance Scores</div><table className="score-t"><thead><tr><th>Criterion</th><th>Score</th><th>Assessment</th></tr></thead><tbody>{an.scores.map((s,i)=><tr key={i}><td><strong>{s.criterion}</strong></td><td><span className="st-stars">{stars(s.score)}</span></td><td style={{color:"#555"}}>{s.comment}</td></tr>)}<tr className="total"><td><strong>Overall Score</strong></td><td><span className="st-stars" style={{fontSize:16}}>{stars(gs)}</span></td><td style={{color:"#0B1930",fontWeight:700}}>{gs.toFixed(1)} / 5.0 — {an.tier}</td></tr></tbody></table></div>}{(an.trajectory||[]).length>0&&<div className="an-sec"><div className="an-sec-t">Career Trajectory</div><table className="traj-t"><thead><tr><th>Vessel</th><th>Period</th><th>Role</th><th>Key Highlight</th></tr></thead><tbody>{an.trajectory.map((t,i)=><tr key={i}><td className="traj-v">{t.vessel}</td><td className="traj-p">{t.period}</td><td>{t.role}</td><td style={{color:"#555",fontSize:11}}>{t.highlight}</td></tr>)}</tbody></table></div>}<div className="an-sec"><div className="an-sec-t">Placement Strategy</div><div className="pl-grid"><div className="pl-box"><div className="pl-t">Questions to Ask</div>{(pl.questions||[]).map((q,i)=><div key={i} className="pl-item">{q}</div>)}{(pl.references||[]).length>0&&<><div className="pl-t" style={{marginTop:12}}>References to Check</div>{pl.references.map((r,i)=><div key={i} className="pl-item">{r}</div>)}</>}</div><div className="pl-box"><div className="pl-t">Target Placement</div>{pl.ideal_role&&<div className="pl-kv"><span className="pl-k">Role</span><span className="pl-v">{pl.ideal_role}</span></div>}{pl.yacht_size&&<div className="pl-kv"><span className="pl-k">Yacht Size</span><span className="pl-v">{pl.yacht_size}</span></div>}{(pl.zones||[]).length>0&&<div className="pl-kv"><span className="pl-k">Zones</span><span className="pl-v">{pl.zones.join(" · ")}</span></div>}</div></div></div>{(pl.salary||[]).length>0&&<div className="an-sec"><div className="an-sec-t">Salary Benchmark</div><table className="sal-t"><thead><tr><th>Position</th><th>Low</th><th>High</th><th>Notes</th></tr></thead><tbody>{pl.salary.map((s,i)=><tr key={i}><td><strong>{s.role}</strong></td><td className="sal-lo">{s.low}</td><td className="sal-hi">{s.high}</td><td style={{color:"#777",fontSize:11}}>{s.notes}</td></tr>)}</tbody></table></div>}{(an.missing_documents||[]).length>0&&<div className="an-sec"><div className="an-sec-t">Missing Documents</div><div className="miss-box">{an.missing_documents.map((d,i)=><div key={i} className="miss-item">{d}</div>)}</div></div>}{an.approach_message&&<div className="an-sec"><div className="an-sec-t">Approach Message</div><div className="msg-box">"{an.approach_message}"</div></div>}</>}</div><div className="an-footer"><div className="an-ft">Freelance Yachting · freelanceyachting.com</div><div className="conf">Confidential</div><div className="an-ft">{date}</div></div></div>);
+}
+
+function ResultScreen({cvData,analysis,onReset}){
+  const [tab,setTab]=useState("cv");
+  const date=today();
+  const name=analysis?.candidate_name||cvData?.name||"Candidate";
+  const doFull=()=>openPrint(`<div>${genCVHTML(cvData,date)}</div><div class="page-break"></div><div>${genAnHTML(analysis,date)}</div>`,`FY Full Package — ${name}`);
+  const doCV=()=>openPrint(genCVHTML(cvData,date),`FY CV — ${name}`);
+  const doAN=()=>openPrint(genAnHTML(analysis,date),`FY Strategic Analysis — ${name}`);
+  return(<div className="res"><div className="bar"><div className="bar-brand"><b>FY</b> Full Package · {name} · {date}</div><div className="bar-btns"><button className="btn" onClick={onReset}>↩ New CV</button><button className="btn" onClick={doCV}>⎙ Print CV</button><button className="btn" onClick={doAN}>⎙ Print Analysis</button><button className="btn star" onClick={doFull}>★ Full Package PDF</button></div></div><div className="tabs"><div className={`tab${tab==="cv"?" active":""}`} onClick={()=>setTab("cv")}>⚓ Reformatted Maritime CV</div><div className={`tab${tab==="an"?" active":""}`} onClick={()=>setTab("an")}>◈ Strategic Analysis{analysis?.tier==="ELITE"?" · ★ ELITE":""}</div></div>{tab==="cv"&&<CVDocR cv={cvData}/>}{tab==="an"&&<AnDocR an={analysis} date={date}/>}</div>);
+}
+
+function App(){
+  const [apiKey,setApiKey]=useState(localStorage.getItem("fy_api_key")||"");
+  const [phase,setPhase]=useState(apiKey?"upload":"apikey");
+  const [cvData,setCvData]=useState(null);const [analysis,setAnalysis]=useState(null);
+  const [err,setErr]=useState(null);const [ts,setTs]=useState({cv:"wait",an:"wait"});
+
+  const processFile=async file=>{
+    if(!file||!file.name.toLowerCase().endsWith(".pdf")){setErr("Please upload a PDF file (.pdf)");return}
+    setPhase("processing");setErr(null);setTs({cv:"run",an:"run"});
+    try{
+      const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=rej;r.readAsDataURL(file)});
+      const [cvR,anR]=await Promise.allSettled([callAPI(apiKey,CV_SYS,b64),callAPI(apiKey,AN_SYS,b64)]);
+      const cv=cvR.status==="fulfilled"?cvR.value:null;
+      const an=anR.status==="fulfilled"?anR.value:null;
+      setTs({cv:cv?"done":"wait",an:an?"done":"wait"});
+      if(!cv&&!an){const e1=cvR.reason?.message||"";const e2=anR.reason?.message||"";setErr("❌ "+(e1||e2||"Unknown error"));setPhase("upload");return}
+      setCvData(cv);setAnalysis(an);setTimeout(()=>setPhase("result"),400);
+    }catch(e){setErr("❌ "+e.message);setPhase("upload")}
+  };
+
+  if(phase==="apikey")return<ApiKeyScreen onSave={k=>{setApiKey(k);setPhase("upload")}}/>;
+  if(phase==="upload")return<UploadScreen onFile={processFile} err={err} apiKey={apiKey} onChangeKey={()=>setPhase("apikey")}/>;
+  if(phase==="processing")return<Processing ts={ts}/>;
+  return<ResultScreen cvData={cvData} analysis={analysis} onReset={()=>{setCvData(null);setAnalysis(null);setPhase("upload")}}/>;
+}
+
+ReactDOM.render(<App/>,document.getElementById("root"));
+</script>
+</body>
+</html>
